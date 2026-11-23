@@ -5,6 +5,9 @@ export const ORGANIZATION_ID = "https://www.loopfound.in/#organization";
 export const WEBSITE_ID = "https://www.loopfound.in/#website";
 
 const personReference = (member: (typeof teamMembers)[number]) => ({
+  ...(member.profileUrl?.startsWith("https://gopinath.loopfound.in")
+    ? { "@id": "https://gopinath.loopfound.in/#person" }
+    : {}),
   "@type": "Person",
   name: member.name,
   jobTitle: member.role,
@@ -17,7 +20,7 @@ const organizationSchema = {
   "@type": ["Organization", "ProfessionalService"],
   "@id": ORGANIZATION_ID,
   name: "Loop Found",
-  foundingDate: "2025",
+  foundingDate: "2025-08",
   foundingLocation: { "@type": "Place", name: "Chennai, Tamil Nadu, India" },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -51,7 +54,12 @@ const organizationSchema = {
     telephone,
     areaServed: "IN",
   })),
-  sameAs: ["https://www.instagram.com/teamloopfound", "https://www.linkedin.com/company/teamloopfound/"],
+  sameAs: [
+    "https://www.linkedin.com/company/teamloopfound",
+    "https://www.instagram.com/teamloopfound/",
+    "https://x.com/teamloopfound",
+    "https://github.com/orgs/LoopFound",
+  ],
   founder: teamMembers
     .filter((member) => member.role.includes("Founder"))
     .map(personReference),
