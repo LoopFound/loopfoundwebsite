@@ -97,6 +97,9 @@ const ContactSection = () => {
             <p className="text-center text-xs leading-relaxed text-muted-foreground">
               This opens your email app with the project details filled in. You can review everything before sending.
             </p>
+            <p className="text-center text-xs leading-relaxed text-muted-foreground">
+              We use your name, email and message only to reply to your enquiry. See our <a href="/privacy" className="underline hover:text-primary">Privacy Notice</a>.
+            </p>
           </form>
         </div>
       </div>

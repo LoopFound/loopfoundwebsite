@@ -17,7 +17,11 @@ const content = {
       ["Local storage", "We store your analytics preference in your browser’s local storage so the consent prompt is not shown on every visit. This value does not identify you."],
       ["Service providers", "We rely on trusted providers to run this website, including Vercel for hosting and performance insights, Google for tag management, and an email delivery service for enquiries. They process data on our behalf under their own security and privacy terms."],
       ["Retention", "Enquiry emails are kept only as long as needed to respond, manage any resulting project, and meet reasonable record-keeping needs. You can ask us to delete them at any time."],
-      ["Your choices", "Choose Essential only to reject Google analytics. You can clear this site’s local storage to show the preference prompt again. To request access, correction, or deletion of an enquiry, contact teamloopfound@gmail.com."],
+      ["Where data is processed", "Some of our service providers, including Vercel and Google, may process or store data on servers outside India. We use only established providers that apply their own security and privacy safeguards."],
+      ["Children", "This website is not directed at anyone under 18. Please do not send us personal data about a child; if a child has contacted us, ask us and we will delete it."],
+      ["Your choices", "Choose Essential only to reject Google analytics. You can change or withdraw your analytics choice at any time using the Analytics settings link in the footer; withdrawing consent is as easy as giving it and does not affect processing done before."],
+      ["Your rights", "Under India’s Digital Personal Data Protection Act, 2023, you can ask us for a summary of the personal data we hold about you, ask us to correct, complete, update or erase it, withdraw consent, have your grievance addressed, and nominate another person to exercise these rights if you die or become unable to. Email teamloopfound@gmail.com to make a request. This notice is available on request in other Indian languages."],
+      ["Grievance redressal", "Questions or complaints about how we handle your personal data can be sent to our Grievance Officer at teamloopfound@gmail.com with the subject “Data grievance”. We aim to acknowledge it within 72 hours and resolve it within 30 days. If you are not satisfied with our response, you may complain to the Data Protection Board of India."],
       ["Third-party links", "Links to client websites, Instagram, and referral forms are governed by the privacy practices of those external services."],
       ["Changes", "We may update this notice when the website or our practices change. The date at the top of this page shows when it was last revised."],
     ],
@@ -50,7 +54,7 @@ const Legal = ({ page }: { page: LegalKind }) => {
       <p className="agency-kicker">Loop Found / {label}</p>
       <h1 className="adko-display text-[clamp(5rem,13vw,12rem)] leading-[.76] tracking-[-.05em]">{document.title}</h1>
       <p className="mt-10 max-w-2xl text-lg leading-relaxed text-[#4b4b4b]">{document.description}</p>
-      <p className="mt-4 text-sm uppercase tracking-[.2em] text-[#4b4b4b]">Last updated: 10 November 2026</p>
+      <p className="mt-4 text-sm uppercase tracking-[.2em] text-[#4b4b4b]">Last updated: 27 November 2026</p>
       <div className="mt-20 border-t border-[#151515]/20">{document.sections.map(([heading, body]) => <section key={heading} className="grid gap-5 border-b border-[#151515]/20 py-9 md:grid-cols-[.7fr_1.3fr]"><h2 className="adko-display text-4xl leading-[.9]">{heading}</h2><p className="leading-relaxed text-[#4b4b4b]">{body}</p></section>)}</div>
     </main>
     <Footer />

@@ -6,6 +6,7 @@ type AnalyticsConsentProps = {
 
 const CONSENT_KEY = "loopfound-analytics-consent";
 const GTM_ID = "GTM-N37XW95S";
+export const OPEN_CONSENT_EVENT = "loopfound:open-consent";
 
 const loadGoogleTagManager = () => {
   if (document.querySelector(`script[data-gtm-id="${GTM_ID}"]`)) return;
@@ -41,6 +42,12 @@ const AnalyticsConsent = ({ onChange }: AnalyticsConsentProps) => {
 
     setVisible(true);
   }, [onChange]);
+
+  useEffect(() => {
+    const open = () => setVisible(true);
+    window.addEventListener(OPEN_CONSENT_EVENT, open);
+    return () => window.removeEventListener(OPEN_CONSENT_EVENT, open);
+  }, []);
 
   const setConsent = (granted: boolean) => {
     window.localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
