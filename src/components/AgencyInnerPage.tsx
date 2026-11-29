@@ -126,9 +126,15 @@ const AgencyInnerPage = ({ page }: { page: PageKind }) => {
     setSubmission("sending");
     setSubmissionMessage("");
     try {
-      const result = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
-      const payload = result.headers.get("content-type")?.includes("application/json") ? await result.json() as { error?: string } : {};
-      if (!result.ok) throw new Error(payload.error ?? "Contact is temporarily unavailable. Please email teamloopfound@gmail.com.");
+      const formId = import.meta.env.VITE_FORMSPREE_ID || "mnpdylno";
+      if (!formId) throw new Error("Contact is temporarily unavailable. Please email teamloopfound@gmail.com.");
+      const result = await fetch(`https://formspree.io/f/${formId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name: form.name, email: form.email, message: form.message, _gotcha: form.website, _subject: `Website enquiry from ${form.name}` }),
+      });
+      const payload = result.headers.get("content-type")?.includes("application/json") ? await result.json() as { errors?: Array<{ message?: string }> } : {};
+      if (!result.ok) throw new Error(payload.errors?.[0]?.message ?? "We could not send your message. Please email teamloopfound@gmail.com.");
       setForm({ name: "", email: "", message: "", website: "" });
       setSubmission("success");
       track("contact_form_submit");
