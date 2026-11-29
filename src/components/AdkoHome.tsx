@@ -31,16 +31,16 @@ const projects = [
 ];
 
 const heroWords = [
-  "DOMAIN.",
-  "HOSTING.",
-  "URL.",
-  "BROWSER.",
-  "HOMEPAGE.",
-  "LANDING PAGE.",
-  "HTML.",
-  "SERVER.",
-  "IP ADDRESS.",
-  "NAVIGATION.",
+  "WEBSITE.",
+  "WEB APP.",
+  "DASHBOARD.",
+  "API.",
+  "FRONTEND.",
+  "BACKEND.",
+  "SEO.",
+  "CLOUD.",
+  "E-COMMERCE.",
+  "DATABASE.",
 ];
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
