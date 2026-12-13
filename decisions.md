@@ -43,3 +43,17 @@ The dynamic `/:memberSlug` route matches every single-segment URL before the wil
 ### Why this method over alternatives
 
 Reusing the existing `NotFound` component keeps 404 ownership in one place and avoids duplicating route lists or member aliases in `App.tsx`. Enumerating each profile path would make routing depend on a second manually maintained copy of the team data.
+
+## 2026-12-13 — Start an experimental Go static build on the go-migration branch
+
+### What changed
+
+Added `goweb/`, a Go program that renders the services, service detail, projects, project case study and 404 pages to static HTML in `dist-go/`, with the same titles, descriptions, canonical tags, Open Graph tags and JSON-LD as the React build. Added `npm run build:go`, which also compiles Tailwind CSS from the existing `src/index.css`.
+
+### Why this approach
+
+The goal is learning Go and shipping less JavaScript for speed and SEO. Build-time rendering with `html/template` keeps the site static on Vercel, so hosting, headers and redirects stay the same.
+
+### Why this method over alternatives
+
+A Go server would need a new host and adds runtime cost a marketing site does not need. Working on a separate branch and output folder keeps the live React site on `main` unaffected until the Go build reaches parity and is measured.

@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "build:go": "cd goweb && go run . && cd .. && npx @tailwindcss/cli -i goweb/site.input.css -o dist-go/site.css --minify"
   },
   "dependencies": {
     "@microsoft/clarity": "^1.0.2",

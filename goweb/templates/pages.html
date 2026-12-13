@@ -1,0 +1,88 @@
+{{define "service"}}{{with .Data}}
+<main id="main-content" class="min-h-screen bg-[#f7f7f4] pt-32 text-[#151515]">
+  <section class="container px-4 pb-20 pt-10 sm:px-6 md:pb-28">
+    <a href="/services" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em]">← All services</a>
+    <p class="mt-16 text-xs font-bold uppercase tracking-[.22em] text-primary">{{.Name}} / Chennai</p>
+    <h1 class="adko-display mt-5 max-w-6xl text-[clamp(4rem,10vw,9rem)] leading-[.82] tracking-[-.04em]">{{.Headline}}</h1>
+    <p class="mt-10 max-w-3xl text-lg leading-relaxed text-[#4b4b4b] md:text-2xl">{{.Answer}}</p>
+    <p class="mt-6 max-w-3xl text-base leading-relaxed text-[#4b4b4b] md:text-lg">{{.Intro}}</p>
+  </section>
+  <section class="bg-[#151515] px-4 py-20 text-[#f7f7f4] sm:px-6 md:py-28">
+    <div class="container grid gap-12 md:grid-cols-[.8fr_1.2fr]">
+      <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">What this includes</p><h2 class="adko-display mt-4 text-5xl leading-[.88]">CLEAR WORK.<br>USEFUL OUTPUT.</h2></div>
+      <ul class="grid gap-4">{{range .Points}}<li class="flex items-center gap-3 border-b border-white/15 py-5 text-lg"><span class="text-primary" aria-hidden="true">✓</span>{{.}}</li>{{end}}</ul>
+    </div>
+  </section>
+  <section class="container grid gap-12 px-4 py-20 sm:px-6 md:grid-cols-[.8fr_1.2fr] md:py-28">
+    <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">Who it is for</p><h2 class="adko-display mt-4 text-5xl leading-[.88]">WHO NEEDS {{upper .Name}}?</h2></div>
+    <p class="text-lg leading-relaxed text-[#4b4b4b]">{{.Audience}}</p>
+  </section>
+  <section class="bg-[#151515] px-4 py-20 text-[#f7f7f4] sm:px-6 md:py-28">
+    <div class="container">
+      <p class="text-xs font-bold uppercase tracking-[.2em] text-primary">How we work</p>
+      <h2 class="adko-display mt-4 text-5xl leading-[.88]">HOW DOES A PROJECT WORK?</h2>
+      <ol class="mt-12 grid gap-8 md:grid-cols-4">{{range $i, $s := steps}}<li><span class="text-sm font-bold text-primary">{{pad2 $i}}</span><h3 class="mt-2 text-xl font-bold">{{$s.Step}}</h3><p class="mt-2 leading-relaxed text-[#f7f7f4]/70">{{$s.Text}}</p></li>{{end}}</ol>
+    </div>
+  </section>
+  <section class="container px-4 py-20 sm:px-6 md:py-28">
+    <p class="text-xs font-bold uppercase tracking-[.2em] text-primary">Common questions</p>
+    <h2 class="adko-display mt-4 text-5xl leading-[.88]">{{upper .Name}} QUESTIONS.</h2>
+    <div class="mt-12 grid max-w-4xl gap-10">{{range .FAQs}}<div><h3 class="text-xl font-bold">{{.Q}}</h3><p class="mt-3 text-lg leading-relaxed text-[#4b4b4b]">{{.A}}</p></div>{{end}}</div>
+    <p class="mt-12 text-sm text-[#4b4b4b]">Last updated <time datetime="2026-11-14">{{date "2026-11-14"}}</time></p>
+  </section>
+  <section class="container px-4 py-20 sm:px-6 md:py-28"><p class="max-w-2xl text-lg leading-relaxed">Need {{lower .Name}} for a business in Chennai, Tamil Nadu, or elsewhere in India? Tell us what the website needs to achieve.</p><a href="/contact" class="vg-btn vg-btn--primary mt-8 inline-flex items-center rounded-full bg-primary px-7 py-4 text-sm font-bold">Discuss your project ↗</a></section>
+</main>
+{{end}}{{end}}
+
+{{define "project"}}{{with .Data}}
+<main id="main-content" class="min-h-screen bg-[#151515] pt-32 text-[#f7f7f4]">
+  <section class="container px-4 pb-20 pt-10 sm:px-6 md:pb-28">
+    <a href="/projects" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em]">← All projects</a>
+    <p class="mt-16 text-xs font-bold uppercase tracking-[.22em] text-primary">{{.Type}}</p>
+    <h1 class="adko-display mt-5 max-w-6xl text-[clamp(5rem,13vw,12rem)] leading-[.78] tracking-[-.05em]">{{.Name}}</h1>
+    <p class="mt-10 max-w-3xl text-lg leading-relaxed text-[#f7f7f4]/70 md:text-2xl">{{.Summary}}</p>
+  </section>
+  <section class="container grid gap-12 px-4 pb-20 sm:px-6 md:grid-cols-2 md:pb-28">
+    <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">The client</p><h2 class="adko-display mt-4 text-4xl">WHO IS {{upper .Name}}?</h2><p class="mt-6 text-lg leading-relaxed text-[#f7f7f4]/75">{{.Client}}</p></div>
+    <div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">The brief</p><h2 class="adko-display mt-4 text-4xl">WHAT DID THE SITE NEED TO DO?</h2><p class="mt-6 text-lg leading-relaxed text-[#f7f7f4]/75">{{.Challenge}}</p></div>
+  </section>
+  <section class="bg-[#f7f7f4] px-4 py-20 text-[#151515] sm:px-6 md:py-28"><div class="container"><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">What we delivered</p><h2 class="adko-display mt-4 text-5xl">WHAT DID WE BUILD?</h2><ul class="mt-10 grid gap-4 md:grid-cols-2">{{range .Delivered}}<li class="border-b border-black/15 pb-4 text-lg leading-relaxed">{{.}}</li>{{end}}</ul><p class="mt-10 text-base text-[#4b4b4b]"><strong class="text-[#151515]">Built with:</strong> {{.Stack}}</p></div></section>
+  <section class="bg-[#f7f7f4] px-4 py-20 text-[#151515] sm:px-6 md:py-28"><div class="container grid gap-12 md:grid-cols-2"><div><p class="text-xs font-bold uppercase tracking-[.2em] text-primary">Project scope</p><h2 class="adko-display mt-4 text-5xl">WHAT WE WORKED ON.</h2></div><ul class="grid gap-3">{{range .Services}}<li class="border-b border-black/15 py-5 text-xl font-bold">{{.}}</li>{{end}}</ul></div></section>
+  <section class="container px-4 py-20 sm:px-6 md:py-28"><a href="{{.LiveURL}}" target="_blank" rel="noopener noreferrer" class="vg-btn vg-btn--primary inline-flex items-center rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground">Visit live website ↗</a></section>
+</main>
+{{end}}{{end}}
+
+{{define "services"}}
+<main id="main-content" class="min-h-screen bg-[#f7f7f4] pt-32 text-[#151515]">
+  <section class="container px-4 pb-16 pt-10 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-[.22em] text-primary">Capabilities / 01—05</p>
+    <h1 class="adko-display mt-5 text-[clamp(4rem,10vw,9rem)] leading-[.82] tracking-[-.04em]">MAKE THE<br>WEB WORK.</h1>
+    <p class="mt-6 text-sm font-bold uppercase tracking-[.15em]">Web design and development services in Chennai</p>
+    <p class="mt-8 max-w-2xl text-lg leading-relaxed text-[#4b4b4b]">Every engagement connects sharp ideas to practical execution. Nothing decorative without a job to do.</p>
+  </section>
+  <section class="container px-4 pb-24 sm:px-6">
+    {{range $i, $s := .Services}}<article class="grid gap-4 border-t border-black/15 py-8 md:grid-cols-[4rem_1fr_2fr_auto] md:items-center"><span class="text-sm font-bold text-primary">{{pad2 $i}}</span><h2 class="adko-display text-4xl">{{$s.Name}}</h2><p class="text-[#4b4b4b]">{{$s.Intro}}</p><a href="/services/{{$s.Slug}}" aria-label="Explore {{$s.Name}}" class="text-2xl">↗</a></article>{{end}}
+  </section>
+</main>
+{{end}}
+
+{{define "projects"}}
+<main id="main-content" class="min-h-screen bg-[#151515] pt-32 text-[#f7f7f4]">
+  <section class="container px-4 pb-16 pt-10 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-[.22em] text-primary">Selected launches</p>
+    <h1 class="adko-display mt-5 text-[clamp(4rem,10vw,9rem)] leading-[.82] tracking-[-.04em]">WORK THAT<br>MOVES.</h1>
+    <p class="mt-8 max-w-2xl text-lg leading-relaxed text-[#f7f7f4]/70">A few recent builds for people making education, events, and ambitious businesses easier to find online.</p>
+  </section>
+  <section class="container grid gap-8 px-4 pb-24 sm:px-6 md:grid-cols-2">
+    {{range plist}}<a href="/projects/{{.Slug}}" class="group block"><img src="{{.Image}}" alt="{{.Name}} website project" loading="lazy" decoding="async" class="aspect-video w-full rounded-2xl object-cover"><p class="mt-4 text-xs font-bold uppercase tracking-[.2em] text-primary">{{.Type}}</p><h2 class="adko-display mt-2 text-4xl group-hover:text-primary">{{.Name}}</h2></a>{{end}}
+  </section>
+</main>
+{{end}}
+
+{{define "notfound"}}
+<main id="main-content" class="flex min-h-screen flex-col items-center justify-center bg-[#f7f7f4] px-4 pt-32 text-center text-[#151515]">
+  <h1 class="adko-display text-[clamp(5rem,15vw,12rem)] leading-none">404</h1>
+  <p class="mt-6 text-lg">This page does not exist.</p>
+  <a href="/" class="vg-btn vg-btn--primary mt-8 inline-flex rounded-full bg-primary px-7 py-4 text-sm font-bold">Back home</a>
+</main>
+{{end}}
